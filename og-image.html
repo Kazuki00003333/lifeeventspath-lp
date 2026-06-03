@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>OG Image - 1200x630 (静止画 / 動画広告用)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #F6EFE4;
+    --ink: #2A201A;
+    --ink2: #6F5F52;
+    --accent: #B5572E;
+    --serif: "Noto Serif JP", serif;
+    --sans: "Noto Sans JP", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #444; }
+  body { padding: 32px; display: grid; place-items: center; min-height: 100vh; font-family: var(--sans); }
+
+  .og-frame {
+    width: 1200px; height: 630px; flex-shrink: 0;
+    position: relative; overflow: hidden;
+    color: var(--ink);
+    border-radius: 12px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+    background: var(--bg);
+  }
+
+  /* Background: sliding photo strip */
+  .bg-strip {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 55%; z-index: 0;
+    overflow: hidden;
+  }
+  .bg-track {
+    display: flex; gap: 8px;
+    height: 100%;
+    animation: slide 20s linear infinite;
+  }
+  .bg-track img {
+    height: 100%;
+    width: 380px;
+    object-fit: cover;
+    border-radius: 8px;
+    filter: brightness(0.92) saturate(0.8);
+    flex-shrink: 0;
+  }
+  @keyframes slide {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Gradient overlay */
+  .overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(100deg,
+        rgba(246, 239, 228, 1) 0%,
+        rgba(246, 239, 228, 0.97) 38%,
+        rgba(246, 239, 228, 0.7) 55%,
+        rgba(246, 239, 228, 0.3) 75%,
+        rgba(246, 239, 228, 0.15) 100%
+      );
+  }
+
+  /* Content */
+  .content {
+    position: relative; z-index: 2;
+    padding: 52px 0 52px 60px;
+    max-width: 55%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .logo {
+    font-family: var(--serif); font-size: 18px; font-weight: 600;
+    color: var(--ink); letter-spacing: -0.5px;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .logo small {
+    font-size: 9px;
+    color: var(--accent); letter-spacing: 4px; font-weight: 500;
+  }
+
+  h2 {
+    font-family: var(--serif); font-size: 42px; font-weight: 700;
+    line-height: 1.4; margin: 0 0 16px; letter-spacing: -0.5px;
+  }
+  h2 em { font-style: normal; color: var(--accent); }
+
+  .sub {
+    font-family: var(--serif); font-size: 18px; color: var(--ink2);
+    line-height: 1.8; margin: 0 0 22px; font-weight: 400;
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #fff;
+    font-family: var(--serif); font-size: 15px; font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(181, 87, 46, 0.3);
+    width: fit-content;
+  }
+
+  /* Phone mockups - overlapping, center-right */
+  .phones {
+    position: absolute;
+    right: 120px; top: 0; bottom: 0;
+    width: 400px;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 3;
+  }
+  .phone {
+    position: absolute;
+    background: #000;
+    padding: 10px;
+    flex-shrink: 0;
+  }
+  .phone-screen {
+    overflow: hidden;
+    background: var(--bg);
+    position: relative;
+  }
+  .phone-screen img {
+    width: 100%;
+    display: block;
+  }
+  .phone-home {
+    width: 190px;
+    border-radius: 32px;
+    transform: rotate(-5deg);
+    left: 0; top: 85px;
+    z-index: 2;
+    box-shadow: 0 24px 50px rgba(0,0,0,0.25), 0 8px 16px rgba(0,0,0,0.12);
+  }
+  .phone-home .phone-screen { border-radius: 24px; }
+  .phone-ai {
+    width: 280px;
+    border-radius: 36px;
+    transform: rotate(5deg);
+    left: 93px; top: 20px;
+    z-index: 1;
+    box-shadow: 0 16px 35px rgba(0,0,0,0.15), 0 4px 10px rgba(0,0,0,0.08);
+    opacity: 0.88;
+  }
+  .phone-ai .phone-screen { border-radius: 28px; }
+
+  .hint {
+    position: fixed; top: 14px; left: 14px;
+    color: #fff; font-family: var(--sans); font-size: 12px; opacity: 0.6;
+    background: rgba(0,0,0,0.4); padding: 8px 14px; border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hint">
+  静止画: スクショで og-image.png / 動画広告: 画面録画で15秒程度の動画を撮影
+</div>
+
+<div class="og-frame">
+
+  <!-- Background: sliding photo strip (Unsplash, royalty-free) -->
+  <!-- Images doubled for seamless loop -->
+  <div class="bg-strip">
+    <div class="bg-track">
+      <img src="https://images.unsplash.com/photo-1716440258786-a965ba03781f?w=500&h=700&fit=crop&auto=format" alt="七五三" />
+      <img src="https://images.unsplash.com/photo-1653614711383-640089eefb72?w=500&h=700&fit=crop&auto=format" alt="結婚式" />
+      <img src="https://images.unsplash.com/photo-1526366530411-7c386cc29c8e?w=500&h=700&fit=crop&auto=format" alt="入園" />
+      <img src="https://images.unsplash.com/photo-1544776193-352d25ca82cd?w=500&h=700&fit=crop&auto=format" alt="家族" />
+      <!-- Duplicate for seamless loop -->
+      <img src="https://images.unsplash.com/photo-1716440258786-a965ba03781f?w=500&h=700&fit=crop&auto=format" alt="七五三" />
+      <img src="https://images.unsplash.com/photo-1653614711383-640089eefb72?w=500&h=700&fit=crop&auto=format" alt="結婚式" />
+      <img src="https://images.unsplash.com/photo-1526366530411-7c386cc29c8e?w=500&h=700&fit=crop&auto=format" alt="入園" />
+      <img src="https://images.unsplash.com/photo-1544776193-352d25ca82cd?w=500&h=700&fit=crop&auto=format" alt="家族" />
+    </div>
+  </div>
+
+  <!-- Overlay gradient -->
+  <div class="overlay"></div>
+
+  <!-- Copy -->
+  <div class="content">
+    <div class="logo">
+      LifePath
+      <small>ライフ・パス</small>
+    </div>
+
+    <h2>
+      家族の<em>節目</em>を、<br/>
+      抜け漏れなく準備するアプリ。
+    </h2>
+
+    <p class="sub">
+      イベントを伝えるだけ。AIが段取りを作る。
+    </p>
+
+    <div class="badge">
+      事前登録受付中
+    </div>
+  </div>
+
+  <!-- App screenshots -->
+  <div class="phones">
+    <div class="phone phone-home">
+      <div class="phone-screen">
+        <img src="app-screenshot.png" alt="LifePath ホーム画面" />
+      </div>
+    </div>
+    <div class="phone phone-ai">
+      <div class="phone-screen">
+        <img src="app-screenshot-ai.png" alt="LifePath AIタスク生成画面" />
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
